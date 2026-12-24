@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "health-connect-export-mcp"
+dynamic = ["version"]
+description = "Ask an AI assistant about your Android Health Connect data (sleep, heart rate, steps, workouts), using the export Android already makes. No watch-maker password and no extra app."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Lalit Kishore C R" }]
+keywords = ["mcp", "health-connect", "android", "amazfit", "zepp", "sleep", "heart-rate", "wearables", "claude"]
+dependencies = ["mcp>=2.4,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+health-connect-export-mcp = "health_connect_export_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Lalit-Kishore/health-connect-export-mcp"
+
+[tool.hatch.version]
+path = "src/health_connect_export_mcp/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

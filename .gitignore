@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+.env
+
+# Health data must never be committed. The tests write their own made-up exports.
+*.zip
+*.db
+*.db-*
+*.fit
+real_data/
