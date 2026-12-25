@@ -1,6 +1,7 @@
 """Calls every tool the way an AI app would, on made-up exports."""
 
 import asyncio
+import json
 import os
 import sqlite3
 import subprocess
@@ -213,5 +214,17 @@ def test_the_command_line(home):
     assert run("sample", str(home / "s.zip")).returncode == 0
     assert "Imported" in run("import", str(home / "s.zip")).stdout
     assert "already" in run("import", str(home / "s.zip")).stdout
+    got = json.loads(run("report", str(home / "s.zip"), "--days", "7").stdout)
+    assert [d["date"] for d in got["days"]] == [f"2026-03-{n:02}" for n in range(8, 15)]
+    assert got["averages"]["steps"]["days"] == 6 and got["newest_day"]["complete"] is False and got["workouts"]
     wrong = run("import", str(home / "nope.zip"))
     assert wrong.returncode == 1 and "There is no file" in wrong.stderr and "Traceback" not in wrong.stderr
+
+
+def test_the_report_needs_only_python(home):
+    # The no-computer route runs straight from the repository, without installing the MCP library.
+    code = ("import sys; sys.modules['mcp'] = None; sys.argv = ['x', 'report', sys.argv[1]]; "
+            "from health_connect_export_mcp.__main__ import main; main()")
+    export(home)
+    done = subprocess.run([sys.executable, "-c", code, str(home / "Health Connect.zip")], capture_output=True, text=True)
+    assert done.returncode == 0 and json.loads(done.stdout)["status"]["last_day"] == LAST

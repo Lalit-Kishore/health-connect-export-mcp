@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 640" role="img" aria-labelledby="t d">
+<title id="t">How health-connect-export-mcp works</title>
+<desc id="d">Your watch sends data to Health Connect on your Android phone, which saves a daily export to Google Drive. From there you can use the MCP server on your computer, or a cloud task with no computer. Either way you can ask how you slept this week and get an answer.</desc>
+<style>
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:#e9edf2}
+.t1{font-size:21px;font-weight:650}.t2{font-size:16px;fill:#a3aeba}.t3{font-size:15px;fill:#a3aeba}
+.val{fill:#e9edf2;font-weight:600}.lov{fill:#f0c36a}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:15px;fill:#7fd6b0}
+.ans{font-size:20px;font-weight:600}
+.line{fill:none;stroke:#333c47;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dev{fill:#171c23;stroke:#5b6775;stroke-width:3}.strap{fill:#232a33}
+.card{fill:#151a21;stroke:#303945;stroke-width:1.5}
+.a{stroke:#7fd6b0}.c{stroke:#8fb6ff}
+.hi{fill:#8fb6ff}.lo{fill:#f0c36a}
+.p{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:26 1000;stroke-dashoffset:26;opacity:0}
+.b rect{transform-box:fill-box;transform-origin:50% 100%}
+.beat{fill:none;stroke:#f0c36a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;animation:beat 2.4s linear infinite}
+.p,.g,.q2,.q3{animation-delay:-7.5s!important}.p{animation-duration:12s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.p1{animation-name:p1}.p2{animation-name:p2}.p3{animation-name:p3}.p4{animation-name:p4}
+.g{fill:none;stroke-width:2.5;opacity:0;animation:12s ease-in-out infinite}
+.g2{animation-name:g2}.g3{animation-name:g3}.g4{animation-name:g4}
+.q2{animation:q2 12s ease-out infinite}.q3{animation:q3 12s ease-out infinite}
+.b rect{animation:grow 12s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:inherit}
+@keyframes beat{0%{stroke-dashoffset:90}55%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes p1{0%,2%{stroke-dashoffset:26;opacity:0}4%{opacity:1}10%{opacity:1}12%,100%{stroke-dashoffset:-190;opacity:0}}
+@keyframes p2{0%,12%{stroke-dashoffset:26;opacity:0}14%{opacity:1}20%{opacity:1}22%,100%{stroke-dashoffset:-190;opacity:0}}
+@keyframes p3{0%,22%{stroke-dashoffset:26;opacity:0}24%{opacity:1}32%{opacity:1}34%,100%{stroke-dashoffset:-590;opacity:0}}
+@keyframes p4{0%,34%{stroke-dashoffset:26;opacity:0}35%{opacity:1}38%{opacity:1}39%,100%{stroke-dashoffset:-44;opacity:0}}
+@keyframes g2{0%,10%{opacity:0}13%{opacity:1}22%,100%{opacity:0}}
+@keyframes g3{0%,20%{opacity:0}23%{opacity:1}32%,100%{opacity:0}}
+@keyframes g4{0%,31%{opacity:0}34%{opacity:1}94%{opacity:1}98%,100%{opacity:0}}
+@keyframes q2{0%,45%{opacity:0;transform:translateY(8px)}48%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes q3{0%,57%{opacity:0;transform:translateY(8px)}61%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes grow{0%,49%{transform:scaleY(0);opacity:1}57%,96%{transform:none;opacity:1}99%{transform:none;opacity:0}100%{transform:scaleY(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.g4{opacity:1}}
+</style>
+<rect x="1" y="1" width="878" height="638" rx="22" fill="#0e1217" stroke="#262e38" stroke-width="2"/>
+
+<path class="line" d="M212 92H372"/><path class="line" d="M508 92H668"/>
+<path class="line" d="M730 216V234H232V256"/><path class="line" d="M730 234H648V256"/>
+<path class="line" d="M232 336V364"/><path class="line" d="M648 336V364"/>
+<path class="p p1" stroke="#f0c36a" d="M212 92H372"/><path class="p p2" stroke="#f0c36a" d="M508 92H668"/>
+<path class="p p3 a" d="M730 216V234H232V256"/><path class="p p3 c" d="M730 216V234H648V256"/>
+<path class="p p4 a" d="M232 336V364" style="stroke-dasharray:14 1000"/><path class="p p4 c" d="M648 336V364" style="stroke-dasharray:14 1000"/>
+
+<g><rect class="strap" x="130" y="30" width="40" height="124" rx="10"/><rect class="dev" x="112" y="54" width="76" height="76" rx="22"/>
+<path class="beat" pathLength="90" d="M122 93H136L142 78L151 108L158 86L163 93H178"/></g>
+<text class="t1" x="150" y="182" text-anchor="middle">Your watch</text><text class="t2" x="150" y="205" text-anchor="middle">sleep, heart, steps</text>
+
+<g><rect class="dev" x="408" y="34" width="64" height="116" rx="13"/><path d="M431 45H449" stroke="#5b6775" stroke-width="3" stroke-linecap="round"/>
+<path d="M440 108C424 97 420 89 423 81C426 74 435 74 440 81C445 74 454 74 457 81C460 89 456 97 440 108Z" fill="#7fd6b0"/>
+<rect class="g g2" stroke="#7fd6b0" x="402" y="28" width="76" height="128" rx="18"/></g>
+<text class="t1" x="440" y="182" text-anchor="middle">Health Connect</text><text class="t2" x="440" y="205" text-anchor="middle">on your Android phone</text>
+
+<g><path class="dev" d="M698 38H744L766 60V138Q766 146 758 146H702Q694 146 694 138V42Q694 38 698 38Z"/><path d="M744 38V60H766" fill="none" stroke="#5b6775" stroke-width="3" stroke-linejoin="round"/>
+<text x="730" y="112" text-anchor="middle" style="font-size:21px;font-weight:700;fill:#8fb6ff">.zip</text>
+<rect class="g g3" stroke="#8fb6ff" x="686" y="30" width="88" height="124" rx="14"/></g>
+<text class="t1" x="730" y="182" text-anchor="middle">Daily export</text><text class="t2" x="730" y="205" text-anchor="middle">in Google Drive</text>
+
+<rect class="card" x="40" y="256" width="384" height="80" rx="16"/><rect class="g g4 a" x="40" y="256" width="384" height="80" rx="16"/>
+<text class="t1" x="232" y="290" text-anchor="middle">On your computer</text><text class="t2" x="232" y="316" text-anchor="middle">MCP server: ask whenever you like</text>
+<rect class="card" x="456" y="256" width="384" height="80" rx="16"/><rect class="g g4 c" x="456" y="256" width="384" height="80" rx="16"/>
+<text class="t1" x="648" y="290" text-anchor="middle">No computer</text><text class="t2" x="648" y="316" text-anchor="middle">cloud task: a report on a schedule</text>
+
+<rect class="card" x="40" y="364" width="800" height="244" rx="18"/>
+<g><rect x="64" y="390" width="332" height="50" rx="16" fill="#26303c"/><text x="84" y="422" style="font-size:19px">How did I sleep this week?</text></g>
+<g class="q2"><circle cx="72" cy="473" r="5" fill="#7fd6b0"/><text class="mono" x="88" y="478">reading 7 nights</text></g>
+<g class="q3"><text class="ans" x="64" y="524">You averaged 7.0 hours a night.</text><text class="ans" x="64" y="552">Friday was shortest, at 6.1.</text><text class="t3" x="64" y="586">Made-up sample data</text></g>
+<g class="b" style="animation-delay:-7.50s"><rect x="484" y="448.9" width="34" height="117.1" rx="6" class="hi"/></g><text x="501.0" y="588" class="t3" text-anchor="middle">Sat</text><text x="501.0" y="439.9" class="t3 val q3" text-anchor="middle">7.1</text><g class="b" style="animation-delay:-7.41s"><rect x="532" y="442.2" width="34" height="123.8" rx="6" class="hi"/></g><text x="549.0" y="588" class="t3" text-anchor="middle">Sun</text><text x="549.0" y="433.2" class="t3 val q3" text-anchor="middle">7.5</text><g class="b" style="animation-delay:-7.32s"><rect x="580" y="447.2" width="34" height="118.8" rx="6" class="hi"/></g><text x="597.0" y="588" class="t3" text-anchor="middle">Mon</text><text x="597.0" y="438.2" class="t3 val q3" text-anchor="middle">7.2</text><g class="b" style="animation-delay:-7.23s"><rect x="628" y="453.8" width="34" height="112.2" rx="6" class="hi"/></g><text x="645.0" y="588" class="t3" text-anchor="middle">Tue</text><text x="645.0" y="444.8" class="t3 val q3" text-anchor="middle">6.8</text><g class="b" style="animation-delay:-7.14s"><rect x="676" y="435.6" width="34" height="130.3" rx="6" class="hi"/></g><text x="693.0" y="588" class="t3" text-anchor="middle">Wed</text><text x="693.0" y="426.6" class="t3 val q3" text-anchor="middle">7.9</text><g class="b" style="animation-delay:-7.05s"><rect x="724" y="462.1" width="34" height="104.0" rx="6" class="hi"/></g><text x="741.0" y="588" class="t3" text-anchor="middle">Thu</text><text x="741.0" y="453.1" class="t3 val q3" text-anchor="middle">6.3</text><g class="b" style="animation-delay:-6.96s"><rect x="772" y="465.4" width="34" height="100.6" rx="6" class="lo"/></g><text x="789.0" y="588" class="t3" text-anchor="middle">Fri</text><text x="789.0" y="456.4" class="t3 val lov q3" text-anchor="middle">6.1</text>
+</svg>

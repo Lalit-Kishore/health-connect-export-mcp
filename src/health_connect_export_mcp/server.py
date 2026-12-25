@@ -1,7 +1,5 @@
 """The MCP server: six read-only tools over the local history."""
 
-from contextlib import closing
-from statistics import fmean
 from typing import Any
 
 from mcp.server import MCPServer
@@ -137,25 +135,8 @@ def get_trends(start: str, end: str) -> dict[str, Any]:
     Averages leave out days with no reading and the day still in progress.
     """
     days = _days(start, end)
-    rows = []
     with _Open() as o:
-        for d in days:
-            if s := history.summary(o.db, d, o.span["last_day"]):
-                night = s["sleep"] or {}
-                rows.append({
-                    "date": d,
-                    "sleep_hours": night.get("hours"),
-                    "deep_min": night.get("deep_min"),
-                    "hrv_ms": night.get("hrv_ms"),
-                    "resting_hr": s["resting_hr"],
-                    "steps": s["steps"],
-                    "workout_min": sum(w["minutes"] for w in s["workouts"]),
-                    "complete": s["complete"],
-                })
-        if not rows:
+        found = history.trends(o.db, days, o.span["last_day"])
+        if not found["days"]:
             raise o.nothing_for(f"{days[0]} to {days[-1]}")
-    averages = {}
-    for key in ("sleep_hours", "deep_min", "hrv_ms", "resting_hr", "steps"):
-        values = [r[key] for r in rows if r["complete"] and r[key] is not None]
-        averages[key] = {"average": round(fmean(values), 1), "days": len(values)} if values else None
-    return {"start": days[0], "end": days[-1], "averages": averages, "days": rows}
+    return {"start": days[0], "end": days[-1], **found}

@@ -4,6 +4,7 @@ import os
 import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
+from statistics import fmean
 
 # Android's ExerciseSessionType codes:
 # https://developer.android.com/reference/android/health/connect/datatypes/ExerciseSessionType
@@ -212,3 +213,40 @@ def summary(db: sqlite3.Connection, day: str, last_day: str) -> dict | None:
     # The newest day in an export is still in progress, so its totals are too low.
     result["complete"] = day < last_day
     return result
+
+
+def trends(db: sqlite3.Connection, days: list[str], last_day: str) -> dict:
+    """The main numbers for each day, with averages that leave out missing and unfinished days."""
+    rows = []
+    for day in days:
+        if s := summary(db, day, last_day):
+            night = s["sleep"] or {}
+            rows.append({
+                "date": day,
+                "sleep_hours": night.get("hours"),
+                "deep_min": night.get("deep_min"),
+                "hrv_ms": night.get("hrv_ms"),
+                "resting_hr": s["resting_hr"],
+                "steps": s["steps"],
+                "workout_min": sum(w["minutes"] for w in s["workouts"]),
+                "complete": s["complete"],
+            })
+    averages = {}
+    for key in ("sleep_hours", "deep_min", "hrv_ms", "resting_hr", "steps"):
+        values = [r[key] for r in rows if r["complete"] and r[key] is not None]
+        averages[key] = {"average": round(fmean(values), 1), "days": len(values)} if values else None
+    return {"averages": averages, "days": rows}
+
+
+def report(db: sqlite3.Connection, count: int) -> dict:
+    """The last few days in one piece, for when there is no AI app to ask questions one by one."""
+    span = coverage(db)
+    last = date.fromisoformat(span["last_day"])
+    days = [(last - timedelta(n)).isoformat() for n in reversed(range(count))]
+    return {
+        "status": span,
+        "note": f"{span['last_day']} is still in progress, so its totals are too low.",
+        **trends(db, days, span["last_day"]),
+        "newest_day": summary(db, span["last_day"], span["last_day"]),
+        "workouts": [{"date": d, **w} for d in days for w in workouts(db, d)],
+    }
