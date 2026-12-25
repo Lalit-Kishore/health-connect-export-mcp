@@ -121,8 +121,9 @@ I don't have other watches to try. If yours works, or doesn't, please
 - For an Amazfit or Zepp watch, [ZeppBridge](https://github.com/lingcang728/ZeppBridge) and
   [zepp-mcp](https://github.com/DhavalBhimani44/zepp-mcp) sign in to your Zepp account instead. They
   need your login, and give you more: stress, readiness, and details inside each workout.
-- For data more often than daily, [HealthConnectClaude](https://github.com/lorenzomp7/HealthConnectClaude)
-  uses its own Android app and a small server that you host.
+- For data straight from the phone instead of a daily export,
+  [HealthQuery](https://github.com/nikira-studio/healthquery) uses an extra Android app and a server
+  that you host. It also has a dashboard.
 
 ## Work on it
 
